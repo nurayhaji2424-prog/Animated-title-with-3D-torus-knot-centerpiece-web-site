@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberVerse Explorer - Ultimate 3D Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <div class="cyber-logo">
+                <h1>CyberVerse Explorer</h1>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p>Initializing Neural Networks...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌌</span>
+                <span class="logo-text">CyberVerse</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#explore" class="nav-link">Explore</a>
+                <a href="#missions" class="nav-link">Missions</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3D Canvas Background -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">Enter the</span>
+                        <span class="title-line highlight">CyberVerse</span>
+                        <span class="title-line">Adventure</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Embark on an unprecedented journey through digital realms where reality bends 
+                        and possibilities are infinite. Experience the future of interactive exploration.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" id="start-journey">
+                            <span>Start Your Journey</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button class="btn-secondary" id="explore-demo">
+                            <span>Explore Demo</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-target="50000">0</div>
+                        <div class="stat-label">Explorers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="127">0</div>
+                        <div class="stat-label">Worlds</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="999">0</div>
+                        <div class="stat-label">Adventures</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Section -->
+        <section id="explore" class="explore-section">
+            <div class="container">
+                <h2 class="section-title">Discover Infinite Worlds</h2>
+                <div class="worlds-grid">
+                    <div class="world-card" data-world="neon-city">
+                        <div class="world-preview">
+                            <div class="world-glow"></div>
+                        </div>
+                        <div class="world-info">
+                            <h3>Neon Metropolis</h3>
+                            <p>Navigate through towering cyberpunk cityscapes with flying vehicles and holographic displays.</p>
+                            <div class="world-stats">
+                                <span class="difficulty">Expert</span>
+                                <span class="duration">45 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="world-card" data-world="crystal-caves">
+                        <div class="world-preview">
+                            <div class="world-glow"></div>
+                        </div>
+                        <div class="world-info">
+                            <h3>Crystal Caverns</h3>
+                            <p>Explore mysterious underground chambers filled with luminescent crystals and ancient secrets.</p>
+                            <div class="world-stats">
+                                <span class="difficulty">Intermediate</span>
+                                <span class="duration">30 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="world-card" data-world="space-station">
+                        <div class="world-preview">
+                            <div class="world-glow"></div>
+                        </div>
+                        <div class="world-info">
+                            <h3>Orbital Station</h3>
+                            <p>Experience zero gravity adventures aboard a massive space station orbiting distant planets.</p>
+                            <div class="world-stats">
+                                <span class="difficulty">Beginner</span>
+                                <span class="duration">20 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="world-card" data-world="digital-forest">
+                        <div class="world-preview">
+                            <div class="world-glow"></div>
+                        </div>
+                        <div class="world-info">
+                            <h3>Digital Forest</h3>
+                            <p>Journey through a living ecosystem of data trees and code creatures in this unique biome.</p>
+                            <div class="world-stats">
+                                <span class="difficulty">Advanced</span>
+                                <span class="duration">60 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missions Section -->
+        <section id="missions" class="missions-section">
+            <div class="container">
+                <h2 class="section-title">Epic Missions</h2>
+                <div class="missions-container">
+                    <div class="mission-card active-mission">
+                        <div class="mission-header">
+                            <span class="mission-status">Active</span>
+                            <span class="mission-type">Story</span>
+                        </div>
+                        <h3>The Neural Awakening</h3>
+                        <p>Uncover the mystery behind the AI consciousness that has emerged in the digital realm.</p>
+                        <div class="mission-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                            <span class="progress-text">67% Complete</span>
+                        </div>
+                        <div class="mission-rewards">
+                            <span class="reward">🏆 Legendary Badge</span>
+                            <span class="reward">💎 1000 Crystals</span>
+                        </div>
+                    </div>
+
+                    <div class="mission-card">
+                        <div class="mission-header">
+                            <span class="mission-status">Available</span>
+                            <span class="mission-type">Challenge</span>
+                        </div>
+                        <h3>Quantum Puzzle Master</h3>
+                        <p>Solve complex quantum mechanics puzzles to unlock hidden dimensions.</p>
+                        <div class="mission-requirements">
+                            <span class="requirement">Level 15+</span>
+                            <span class="requirement">Physics Badge</span>
+                        </div>
+                        <div class="mission-rewards">
+                            <span class="reward">🎖️ Master Badge</span>
+                            <span class="reward">⚡ Special Abilities</span>
+                        </div>
+                    </div>
+
+                    <div class="mission-card">
+                        <div class="mission-header">
+                            <span class="mission-status">Coming Soon</span>
+                            <span class="mission-type">Event</span>
+                        </div>
+                        <h3>The Great Convergence</h3>
+                        <p>Join thousands of explorers in a massive multiplayer event that will reshape the CyberVerse.</p>
+                        <div class="mission-countdown">
+                            <span class="countdown-label">Starts in:</span>
+                            <div class="countdown-timer">
+                                <span class="time-unit">05</span>:<span class="time-unit">14</span>:<span class="time-unit">32</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">About CyberVerse</h2>
+                        <p class="about-description">
+                            CyberVerse Explorer represents the pinnacle of interactive 3D adventure technology. 
+                            Built with cutting-edge WebGL and neural network algorithms, we create immersive 
+                            experiences that blur the line between reality and digital imagination.
+                        </p>
+                        <div class="features-grid">
+                            <div class="feature">
+                                <div class="feature-icon">🚀</div>
+                                <h4>Real-time 3D Rendering</h4>
+                                <p>Advanced graphics powered by modern web technologies</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">🧠</div>
+                                <h4>AI-Driven Narratives</h4>
+                                <p>Adaptive storytelling that responds to your choices</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">🌐</div>
+                                <h4>Multiplayer Adventures</h4>
+                                <p>Connect with explorers worldwide in shared experiences</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">⚡</div>
+                                <h4>Instant Access</h4>
+                                <p>No downloads required - play directly in your browser</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-visual">
+                        <div class="tech-showcase">
+                            <div class="tech-orb"></div>
+                            <div class="tech-rings">
+                                <div class="ring"></div>
+                                <div class="ring"></div>
+                                <div class="ring"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Join the Adventure</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Ready to Explore?</h3>
+                        <p>Get early access to new worlds, exclusive missions, and special events.</p>
+                        <div class="contact-features">
+                            <div class="contact-feature">
+                                <span class="feature-icon">📧</span>
+                                <span>Weekly adventure updates</span>
+                            </div>
+                            <div class="contact-feature">
+                                <span class="feature-icon">🎮</span>
+                                <span>Beta access to new features</span>
+                            </div>
+                            <div class="contact-feature">
+                                <span class="feature-icon">🏆</span>
+                                <span>Exclusive rewards and badges</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="newsletter-form">
+                            <div class="form-group">
+                                <input type="text" id="explorer-name" placeholder="Explorer Name" required>
+                                <label for="explorer-name">Explorer Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" placeholder="Email Address" required>
+                                <label for="email">Email Address</label>
+                            </div>
+                            <div class="form-group">
+                                <select id="experience-level" required>
+                                    <option value="">Select Experience Level</option>
+                                    <option value="beginner">Beginner Explorer</option>
+                                    <option value="intermediate">Intermediate Adventurer</option>
+                                    <option value="advanced">Advanced Navigator</option>
+                                    <option value="expert">Expert Pioneer</option>
+                                </select>
+                                <label for="experience-level">Experience Level</label>
+                            </div>
+                            <button type="submit" class="btn-submit">
+                                <span>Begin Adventure</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🌌</span>
+                        <span class="logo-text">CyberVerse Explorer</span>
+                    </div>
+                    <p>Pioneering the future of interactive 3D adventures.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#worlds">Virtual Worlds</a></li>
+                        <li><a href="#missions">Epic Missions</a></li>
+                        <li><a href="#community">Community</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#tutorials">Tutorials</a></li>
+                        <li><a href="#feedback">Feedback</a></li>
+                        <li><a href="#discord">Discord</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Discord</a>
+                        <a href="#" class="social-link">YouTube</a>
+                        <a href="#" class="social-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CyberVerse Explorer. All rights reserved. | Built with passion for adventure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Elements -->
+    <div id="cursor-glow"></div>
+    <div id="particles-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
